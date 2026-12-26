@@ -15,7 +15,7 @@ Each service depends on the ones above it — follow this exact sequence when re
 | **3** | **SLURM Controller (`slurm-server`)** | [`services/slurmcontrol`](../services/slurmcontrol/README.md) | `sudo make install` |
 | **4** | **OpenVPN & REST API (`vpn-server`)** | [`services/openvpn`](../services/openvpn/README.md) | `sudo make install` |
 | **5** | **Bastion / Login Gateway (`login-server`)** | [`services/bastion`](../services/bastion/README.md) | `sudo make install` |
-| **6** | **Physical Hypervisors (`caloba-v01..v16`)** | [`nodes/hostnode`](../nodes/hostnode/README.md) | `sudo ./install.sh` / `make` |
+| **6** | **Physical Hypervisors (`caloba-v01..v16`)** | [`nodes/hostnode`](../nodes/hostnode/README.md) | `apt-get install -y make git && make install` |
 | **7** | **Compute Nodes (`caloba10+`)** | [`nodes/worknode`](../nodes/worknode/README.md) | See [worknode README](../nodes/worknode/README.md) |
 | **8** | **GitHub Actions Runner (`runner-server`)** | [`services/gitrunner`](../services/gitrunner/README.md) | `sudo make install` |
 | **9** | **Orchestration & Portal** | [`apps/datacenter_api`](../apps/datacenter_api/README.md) · [`apps/membership`](../apps/membership/README.md) | `pip install -e apps/datacenter_api` |
