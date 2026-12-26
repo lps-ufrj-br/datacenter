@@ -1,0 +1,12 @@
+# Secrets & local overrides
+.env
+config.env
+*.key
+*.token
+
+# OS & IDEs
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,44 @@
+[submodule "services/domain"]
+	path = services/domain
+	url = ../domain.git
+	branch = main
+[submodule "services/authenticator"]
+	path = services/authenticator
+	url = ../authenticator.git
+	branch = main
+[submodule "services/slurmcontrol"]
+	path = services/slurmcontrol
+	url = ../slurmcontrol.git
+	branch = main
+[submodule "services/openvpn"]
+	path = services/openvpn
+	url = ../openvpn.git
+	branch = main
+[submodule "services/bastion"]
+	path = services/bastion
+	url = ../bastion.git
+	branch = main
+[submodule "services/gitrunner"]
+	path = services/gitrunner
+	url = ../gitrunner.git
+	branch = main
+[submodule "nodes/hostnode"]
+	path = nodes/hostnode
+	url = ../hostnode.git
+	branch = main
+[submodule "nodes/worknode"]
+	path = nodes/worknode
+	url = ../worknode.git
+	branch = main
+[submodule "nodes/workstation"]
+	path = nodes/workstation
+	url = ../workstation.git
+	branch = main
+[submodule "apps/datacenter_api"]
+	path = apps/datacenter_api
+	url = ../datacenter_api.git
+	branch = main
+[submodule "apps/membership"]
+	path = apps/membership
+	url = ../membership.git
+	branch = main
