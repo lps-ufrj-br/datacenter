@@ -1,34 +1,45 @@
 # Cluster Operations & Bootstrap Runbook (`RUNBOOK.md`)
 
-Operational guide for provisioning the **LPS / Caloba Cluster** from scratch in the correct dependency order, plus Day-2 administration shortcuts and links to detailed how-to documents.
+Operational guide for provisioning the **LPS / Caloba Cluster** from scratch in the correct dependency order, Day-2 administration shortcuts, and direct links to all user and admin how-to guides.
 
 ---
 
 ## 1. Recommended Bootstrap Order (From Scratch)
 
-Each service depends on the ones above it — follow this exact sequence when rebuilding the cluster:
+Each service depends on the ones above it — follow this sequence when rebuilding the cluster (for already-running production servers, use **`sudo make update`** instead of `make install` to preserve live databases, zones, and PKI!):
 
-| Order | Service / Layer | Submodule | Primary Install Command (on target host) |
-| :---: | :--- | :--- | :--- |
-| **1** | **DNS Server (`ns.lps.ufrj.br`)** | [`services/domain`](../services/domain/README.md) | `sudo make install` |
-| **2** | **Identity (`auth-server`: OpenLDAP + Kerberos)** | [`services/authenticator`](../services/authenticator/README.md) | `sudo make install` |
-| **3** | **SLURM Controller (`slurm-server`)** | [`services/slurmcontrol`](../services/slurmcontrol/README.md) | `sudo make install` |
-| **4** | **OpenVPN & REST API (`vpn-server`)** | [`services/openvpn`](../services/openvpn/README.md) | `sudo make install` |
-| **5** | **Bastion / Login Gateway (`login-server`)** | [`services/bastion`](../services/bastion/README.md) | `sudo make install` |
-| **6** | **Physical Hypervisors (`caloba-v01..v16`)** | [`nodes/hostnode`](../nodes/hostnode/README.md) | `apt-get install -y make git && make install` |
-| **7** | **Compute Nodes (`caloba10+`)** | [`nodes/worknode`](../nodes/worknode/README.md) | See [worknode README](../nodes/worknode/README.md) |
-| **8** | **GitHub Actions Runner (`runner-server`)** | [`services/gitrunner`](../services/gitrunner/README.md) | `sudo make install` |
-| **9** | **Orchestration & Portal** | [`apps/datacenter_api`](../apps/datacenter_api/README.md) · [`apps/membership`](../apps/membership/README.md) | `pip install -e apps/datacenter_api` |
+| Order | Service / Layer | Submodule | Fresh Install | Safe Production Upgrade |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | **DNS Server (`ns.lps.ufrj.br`)** | [`services/domain`](../services/domain/README.md) | `sudo make install` | `sudo make update` |
+| **2** | **Identity (`auth-server`: OpenLDAP + Kerberos)** | [`services/authenticator`](../services/authenticator/README.md) | `sudo make install` | `sudo make update` |
+| **3** | **SLURM Controller (`slurm-server`)** | [`services/slurmcontrol`](../services/slurmcontrol/README.md) | `sudo make install` | — |
+| **4** | **OpenVPN & REST API (`vpn-server`)** | [`services/openvpn`](../services/openvpn/README.md) | `sudo make install` | `sudo make update` |
+| **5** | **Bastion / Login Gateway (`login.lps.ufrj.br`)** | [`services/bastion`](../services/bastion/README.md) | `sudo make install` | — |
+| **6** | **Physical Hypervisors (`caloba-v01..v20`)** | [`nodes/hostnode`](../nodes/hostnode/README.md) | `apt-get install -y make git && make install` | — |
+| **7** | **Compute Nodes (`caloba10+`)** | [`nodes/worknode`](../nodes/worknode/README.md) | See [worknode README](../nodes/worknode/README.md) | — |
+| **8** | **GitHub Actions Runner (`runner-server`)** | [`services/gitrunner`](../services/gitrunner/README.md) | `sudo make install` | — |
+| **9** | **Orchestration & Portal** | [`apps/datacenter_api`](../apps/datacenter_api/README.md) · [`apps/membership`](../apps/membership/README.md) | `pip install -e apps/datacenter_api` | — |
 
 ---
 
 ## 2. Day-2 Administration Cheat Sheet
 
-### Identity & Access (`auth-server` / `vpn-server` / `datacenter_api`)
+### DNS & IPAM (`ns.lps.ufrj.br` — `domain-dns` → `:8082`)
 ```bash
-# On auth-server (OpenLDAP + Kerberos)
+sudo domain-dns health
+sudo domain-dns ipam 146.164.147.0/24
+sudo domain-dns add worknode12 146.164.147.112 --stage
+sudo domain-dns changes && sudo domain-dns commit -m "Add worknode12"
+sudo domain-dns audit
+```
+
+### Identity & VPN (`auth-server` `:8081` / `vpn-server` `:8080` / `play`)
+```bash
+# On auth-server (OpenLDAP + Kerberos via lps-auth-api)
+sudo auth-user health
 sudo auth-user list
-sudo auth-user create maria.silva --group lps
+sudo auth-user create maria.silva --first-name Maria --last-name Silva --group lps
+sudo auth-user reset-password maria.silva
 
 # On vpn-server (CLI -> REST -> OpenVPN)
 vpn-user health
@@ -53,20 +64,24 @@ sudo slurm-ctl sync-config
 ### GitHub Actions Runners (`runner-server`)
 ```bash
 runner-ctl list
-sudo runner-ctl add lorenzetti --url https://github.com/lorenzetti-hep/lorenzetti --token "$GH_TOKEN"
+sudo runner-ctl add lorenzetti --url https://github.com/lps-ufrj-br/lorenzetti --token "$GH_TOKEN"
 sudo runner-ctl logs lorenzetti -n 100 -f
 sudo runner-ctl prune-docker --hours 168
 ```
 
 ---
 
-## 3. Detailed Operational How-To Guides (from `apps/datacenter_api/docs/`)
+## 3. Operational & User How-To Guides (`docs/guides/`)
 
-- [Infrastructure Overview](../apps/datacenter_api/docs/Infrastructure.md)
-- [How to Install Debian](../apps/datacenter_api/docs/How_to_Install_Debian.md)
-- [How to Install Proxmox](../apps/datacenter_api/docs/How_to_install_Proxmox.md)
-- [How to Create a Bootable Pendrive](../apps/datacenter_api/docs/How_to_create_bootable_pendrive.md)
-- [How to Fix MSI Network Board](../apps/datacenter_api/docs/How_to_fix_network_board_MSI.md)
-- [How to Create an Account](../apps/datacenter_api/docs/How_to_create_account.md)
-- [How to Use SLURM](../apps/datacenter_api/docs/How_to_use_slurm.md) & [How to Use `sbatch`](../apps/datacenter_api/docs/How_to_use_sbatch.md)
-- [How to Build a Singularity Image](../apps/datacenter_api/docs/How_to_build_a_singularity_image.md) & [How to Use Singularity](../apps/datacenter_api/docs/How_to_use_singularity.md)
+### Researcher & Cluster User Guides (`docs/guides/users/`)
+- [How to Use SLURM](guides/users/how-to-use-slurm.md) — Partitions, interactive sessions, and job monitoring
+- [How to Use `sbatch`](guides/users/how-to-use-sbatch.md) — Batch job submission scripts and resource directives
+- [How to Use Singularity](guides/users/how-to-use-singularity.md) — Running containerized CPU/GPU workloads on Caloba
+- [How to Build a Singularity Image](guides/users/how-to-build-singularity-image.md) — Writing and compiling Apptainer/Singularity definition files
+
+### Sysadmin & Bare-Metal Guides (`docs/guides/admin/`)
+- [How to Create a New User Account](guides/admin/how-to-create-account.md) — Atomic `auth-user` / `vpn-user` provisioning + legacy LAM/kadmin fallback
+- [How to Create a Bootable Pendrive](guides/admin/how-to-create-bootable-pendrive.md) — Bootable installation media on Linux & macOS
+- [How to Install Debian](guides/admin/how-to-install-debian.md) — Base Debian OS setup for cluster nodes and VMs
+- [How to Install Proxmox VE](guides/admin/how-to-install-proxmox.md) — Hypervisor installation, Corosync cluster setup & GPU passthrough
+- [How to Fix MSI Network Board](guides/admin/how-to-fix-network-board-msi.md) — Onboard NIC driver & kernel fix for MSI motherboards
