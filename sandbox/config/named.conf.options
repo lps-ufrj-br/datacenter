@@ -1,0 +1,31 @@
+//
+// Sandbox BIND9 options (adds 172.28.147.0/24 to trusted ACL)
+//
+
+acl "trusted" {
+	127.0.0.0/8;
+	172.28.147.0/24;
+	146.164.147.0/24;
+	10.1.1.0/24;
+};
+
+options {
+	directory "/var/cache/bind";
+
+	allow-query { any; };
+	allow-recursion { trusted; };
+	recursion yes;
+
+	listen-on { any; };
+	listen-on-v6 { none; };
+
+	allow-transfer { none; };
+
+	forwarders {
+		1.1.1.1;
+		8.8.8.8;
+	};
+
+	dnssec-validation no;
+	auth-nxdomain no;
+};

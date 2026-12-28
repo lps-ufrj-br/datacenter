@@ -1,0 +1,17 @@
+;
+; Sandbox Reverse DNS for 10.1.1.0/24
+;
+$TTL  7200
+@ IN  SOA ns.lps.ufrj.br. netadmin.lps.ufrj.br. (
+          2026122700  ; Serial
+          7200        ; Refresh (2h)
+          3600        ; Retry (1h)
+          31536000    ; Expire (1y)
+          10800 )     ; Negative Cache TTL
+
+  IN  NS  ns.lps.ufrj.br.
+
+10    IN  PTR caloba10.lps.ufrj.br.
+60    IN  PTR caloba60.lps.ufrj.br.
+202   IN  PTR storage01.lps.ufrj.br.
+204   IN  PTR storage03.lps.ufrj.br.

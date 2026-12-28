@@ -12,7 +12,7 @@ C_BLUE   := \033[34m
 C_CYAN   := \033[36m
 C_YELLOW := \033[33m
 
-.PHONY: help init status pull push sync exec
+.PHONY: help init status pull push sync exec sandbox-build-slurm sandbox-up sandbox-up-fast sandbox-down sandbox-reset sandbox-status sandbox-logs sandbox-test sandbox-shell
 
 help: ## Display this help menu
 	@echo "=============================================================================="
@@ -30,6 +30,16 @@ help: ## Display this help menu
 	@echo "  make push MSG=\"feat: update configs\"   # Auto-commit dirty submodules + push all"
 	@echo "  make push DRY_RUN=1                     # Preview what would be pushed"
 	@echo "  make sync PUSH=0                        # Pull all without pushing root pointers"
+	@echo ""
+	@echo "🧪 Local Mini-Caloba Sandbox (sandbox/):"
+	@printf "  $(C_CYAN)%-22s$(C_RESET) %s\n" "sandbox-build-slurm" "Compile SLURM 24.11.1 .deb into sandbox NFS slurm_build"
+	@printf "  $(C_CYAN)%-22s$(C_RESET) %s\n" "sandbox-up" "Start all 9 sandbox services (NFS, DNS, Auth, VPN, SLURM, Node, Bastion)"
+	@printf "  $(C_CYAN)%-22s$(C_RESET) %s\n" "sandbox-up-fast" "Start sandbox using Debian APT SLURM (skip compilation)"
+	@printf "  $(C_BLUE)%-22s$(C_RESET) %s\n" "sandbox-status" "Show sandbox containers, API /health & SLURM sinfo"
+	@printf "  $(C_BLUE)%-22s$(C_RESET) %s\n" "sandbox-test" "Run full E2E pytest suite inside sandbox-client"
+	@printf "  $(C_BLUE)%-22s$(C_RESET) %s\n" "sandbox-shell" "Open admin bash inside sandbox-client"
+	@printf "  $(C_BLUE)%-22s$(C_RESET) %s\n" "sandbox-down" "Stop sandbox containers (keeps cached volumes)"
+	@printf "  $(C_BLUE)%-22s$(C_RESET) %s\n" "sandbox-reset" "Wipe all sandbox volumes and recreate fresh"
 	@echo "=============================================================================="
 
 init: ## Initialize all submodules on main branch
@@ -49,3 +59,30 @@ sync: ## Pull all repos and sync submodule pointers (optional: PUSH=0)
 
 exec: ## Run a shell command in every submodule (CMD="...")
 	@bash $(SYNC_SCRIPT) exec "$(CMD)"
+
+sandbox-build-slurm:
+	@$(MAKE) -C sandbox build-slurm
+
+sandbox-up:
+	@$(MAKE) -C sandbox up
+
+sandbox-up-fast:
+	@$(MAKE) -C sandbox up-fast
+
+sandbox-down:
+	@$(MAKE) -C sandbox down
+
+sandbox-reset:
+	@$(MAKE) -C sandbox reset
+
+sandbox-status:
+	@$(MAKE) -C sandbox status
+
+sandbox-logs:
+	@$(MAKE) -C sandbox logs
+
+sandbox-test:
+	@$(MAKE) -C sandbox test
+
+sandbox-shell:
+	@$(MAKE) -C sandbox shell

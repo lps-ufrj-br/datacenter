@@ -1,0 +1,34 @@
+;
+; Sandbox Forward Zone for lps.ufrj.br (deterministic test dataset)
+;
+$TTL      7200
+@     IN   SOA       ns.lps.ufrj.br. netadmin.lps.ufrj.br. (
+           2026122700    ; Serial
+           7200          ; Refresh (2h)
+           3600          ; Retry (1h)
+           31536000      ; Expire (1y)
+           10800 )       ; Negative Cache TTL
+
+      IN   NS        ns.lps.ufrj.br.
+      IN   MX 10     mailpit.lps.ufrj.br.
+      IN   TXT       "v=spf1 mx ~all"
+
+; Core Services (146.164.147.0/24)
+gw                          IN    A     146.164.147.1   ; gateway
+ns                          IN    A     146.164.147.2   ; dns service
+auth-server                 IN    A     146.164.147.3   ; openldap and kerberos
+slurm-server                IN    A     146.164.147.4   ; slurm controller
+vpn-server                  IN    A     146.164.147.6   ; openvpn gateway
+proxy-server                IN    A     146.164.147.7   ; nginx reverse proxy
+mailpit                     IN    A     146.164.147.25  ; sandbox smtp inbox
+login                       IN    A     146.164.147.41  ; ssh bastion
+runner-server               IN    A     146.164.147.44  ; github actions runner
+service01                   IN    A     146.164.147.101 ; proxmox services
+
+www                         IN    CNAME proxy-server.lps.ufrj.br.
+
+; Internal HPC & Storage (10.1.1.0/24)
+caloba10                    IN    A     10.1.1.10       ; sandbox compute node
+caloba60                    IN    A     10.1.1.60       ; gpu node placeholder
+storage01                   IN    A     10.1.1.202      ; nfs market_place and homes
+storage03                   IN    A     10.1.1.204      ; nfs projects

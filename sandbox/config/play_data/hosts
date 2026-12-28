@@ -1,0 +1,31 @@
+# ==============================================================================
+# LPS Datacenter Sandbox — Ansible Inventory for `play` CLI
+# Targets the isolated 172.28.147.0/24 sandbox containers
+# ==============================================================================
+
+[slurmctld]
+slurm-server ansible_host=172.28.147.4 ansible_user=cluster
+
+[login]
+login-server ansible_host=172.28.147.41 ansible_user=cluster
+
+[auth]
+auth-server ansible_host=172.28.147.3 ansible_user=cluster
+
+[vpn]
+vpn-server ansible_host=172.28.147.6 ansible_user=cluster
+
+[dns]
+dns-server ansible_host=172.28.147.2 ansible_user=cluster
+
+[gpu]
+caloba-v01 ansible_host=172.28.147.101 ansible_user=root
+
+[hostnodes:children]
+gpu
+
+[vm]
+caloba10 ansible_host=172.28.147.10 ansible_user=cluster
+
+[all:vars]
+ansible_python_interpreter=/usr/bin/python3

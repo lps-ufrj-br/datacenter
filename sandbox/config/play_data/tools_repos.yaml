@@ -1,0 +1,72 @@
+# ==============================================================================
+# LPS Datacenter Sandbox — Tools Repositories Catalog for `play tools`
+# Points `repo_url` to each container's local Git snapshot (/var/tmp/origin/*)
+# prepared from the workspace mount (tests uncommitted local changes offline!).
+# ==============================================================================
+
+components:
+  authenticator:
+    hosts: auth
+    repo_url: file:///var/tmp/origin/authenticator
+    branch: main
+    search_paths:
+      - /root/authenticator
+    default_path: /root/authenticator
+    make_target: setup-tools
+
+  openvpn:
+    hosts: vpn
+    repo_url: file:///var/tmp/origin/openvpn
+    branch: main
+    search_paths:
+      - /root/openvpn
+    default_path: /root/openvpn
+    make_target: setup-tools
+
+  slurmcontrol:
+    hosts: slurmctld
+    repo_url: file:///var/tmp/origin/slurmcontrol
+    branch: main
+    search_paths:
+      - /root/slurmcontrol
+    default_path: /root/slurmcontrol
+    make_target: setup-tools
+    update_target: update
+
+  bastion:
+    hosts: login
+    repo_url: file:///var/tmp/origin/bastion
+    branch: main
+    search_paths:
+      - /root/bastion
+    default_path: /root/bastion
+    make_target: setup-tools
+
+  domain:
+    hosts: dns
+    repo_url: file:///var/tmp/origin/domain
+    branch: main
+    search_paths:
+      - /root/domain
+    default_path: /root/domain
+    make_target: setup-tools
+
+  worknode:
+    hosts: vm
+    repo_url: file:///var/tmp/origin/worknode
+    branch: main
+    search_paths:
+      - /root/worknode
+    default_path: /root/worknode
+    make_target: setup-tools
+    update_target: update
+
+  hostnode:
+    hosts: hostnodes
+    repo_url: file:///var/tmp/origin/hostnode
+    branch: main
+    search_paths:
+      - /root/hostnode
+    default_path: /root/hostnode
+    make_target: setup-tools
+    update_target: update

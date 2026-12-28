@@ -1,0 +1,23 @@
+;
+; Sandbox Reverse DNS for 146.164.147.0/24
+;
+$TTL  7200
+@ IN  SOA ns.lps.ufrj.br. netadmin.lps.ufrj.br. (
+          2026122700  ; Serial
+          7200        ; Refresh (2h)
+          3600        ; Retry (1h)
+          31536000    ; Expire (1y)
+          10800 )     ; Negative Cache TTL
+
+  IN  NS  ns.lps.ufrj.br.
+
+1     IN  PTR gw.lps.ufrj.br.
+2     IN  PTR ns.lps.ufrj.br.
+3     IN  PTR auth-server.lps.ufrj.br.
+4     IN  PTR slurm-server.lps.ufrj.br.
+6     IN  PTR vpn-server.lps.ufrj.br.
+7     IN  PTR proxy-server.lps.ufrj.br.
+25    IN  PTR mailpit.lps.ufrj.br.
+41    IN  PTR login.lps.ufrj.br.
+44    IN  PTR runner-server.lps.ufrj.br.
+101   IN  PTR service01.lps.ufrj.br.

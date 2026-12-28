@@ -60,6 +60,7 @@ make status
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Overall LPS/Caloba topology, dual-network architecture (`146.164.147.0/24` & `10.1.1.0/24`), headless REST APIs & storage |
 | [`docs/INVENTORY.md`](docs/INVENTORY.md) | Consolidated server inventory, Proxmox hypervisors (`caloba-v01..v20`), SLURM queues, NFS storages, IPs, ports & CLIs |
 | [`docs/RUNBOOK.md`](docs/RUNBOOK.md) | Bare-metal bootstrap order, safe production upgrades (`make update`), and Day-2 cheat sheet |
+| [`docs/SANDBOX.md`](docs/SANDBOX.md) | Local Docker Compose Mini-Caloba Sandbox specification (NFSv4, BIND9, LDAP/KRB5, OpenVPN, SLURM `slurm_build`, Compute Node & Bastion) |
 | [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | Multi-repo Git Submodule workflow + `server/` / `api/` Python SDK standard |
 
 ### User Guides (`docs/guides/users/`)
